@@ -21,13 +21,20 @@ public final class NexusClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        KeyBinding.Category category =
+        KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
+        
         openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.nexus.open_gui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_PERIOD,
-                "category.nexus"
+        "key.nexus.open_gui",
+        InputUtil.Type.KEYSYM,
+        GLFW.GLFW_KEY_PERIOD,
+        category
         ));
         toggleHudKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.nexus.toggle_hud", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_CONTROL,
-                "category.nexus"
+        "key.nexus.toggle_hud",
+        InputUtil.Type.KEYSYM,
+        GLFW.GLFW_KEY_RIGHT_CONTROL,
+        category
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
