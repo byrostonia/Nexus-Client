@@ -5,6 +5,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.minecraft.client.gui.Click;
+import org.lwjgl.glfw.GLFW;
 
 public final class NexusScreen extends Screen {
     private static final String[] CATEGORIES = {
