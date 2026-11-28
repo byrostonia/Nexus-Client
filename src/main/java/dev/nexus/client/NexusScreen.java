@@ -4,6 +4,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
+import net.minecraft.client.gui.Click;
 
 public final class NexusScreen extends Screen {
     private static final String[] CATEGORIES = {
@@ -45,23 +46,31 @@ public final class NexusScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
     }
 
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+   @Override
+public boolean mouseClicked(Click click, boolean doubled) {
+    if (click.button() == GLFW.GLFW_MOUSE_BUTTON_1) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+
         int panelH = 230;
         int top = (this.height - panelH) / 2;
         int left = (this.width - 330) / 2;
         int catY = top + 40;
-        if (button == 0 && mouseX >= left + 10 && mouseX <= left + 112) {
+
+        if (mouseX >= left + 10 && mouseX <= left + 112) {
             for (int i = 0; i < CATEGORIES.length; i++) {
                 int y = catY + i * 19;
+
                 if (mouseY >= y - 3 && mouseY <= y + 14) {
                     selected = i;
                     return true;
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
     }
+
+    return super.mouseClicked(click, doubled);
+}
 
     @Override
     public boolean shouldPause() {
